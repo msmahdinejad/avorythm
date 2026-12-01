@@ -19,9 +19,9 @@ classifiers = [
   "Topic :: Multimedia :: Sound/Audio",
 ]
 dependencies = [
-  "fastapi==0.162.0",
-  "google-genai==2.34.0",
-  "httpx==0.28.1",
+  "fastapi==0.165.0",
+  "google-genai==3.6.1",
+  "httpx==0.29.0",
   "keyring==25.7.0",
   "numpy==2.4.6",
   "PyAudioWPatch==0.2.12.9; platform_system == 'Windows'",
@@ -36,11 +36,11 @@ dependencies = [
 dev = [
   "mypy==2.4.1",
   "pytest==9.2.0",
-  "pytest-asyncio==1.4.1",
-  "ruff==0.17.3",
+  "pytest-asyncio==1.5.0",
+  "ruff==0.17.6",
 ]
 build = ["pyinstaller==6.22.3"]
-browser = ["playwright==1.64.1"]
+browser = ["playwright==1.65.2"]
 artwork = ["Pillow>=10.2,<14"]
 
 [project.urls]
