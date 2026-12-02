@@ -29,6 +29,17 @@ from .models import Settings
 from .transcripts import TranscriptTracker
 
 
+def gemini_http_options() -> types.HttpOptions:
+    """Pin the beta API: speech config, Live and translation only exist there.
+
+    google-genai 3.x defaults to the stable `v1` API, which rejects `speechConfig`
+    (HTTP 400) for the Gemini 3.8 TTS models. 2.x already used v1beta, so pinning is a no-op
+    for the current version and keeps working across the upgrade.
+    """
+
+    return types.HttpOptions(api_version="v1beta", async_client_args={"ping_interval": None})
+
+
 def duration_seconds(value: object) -> float | None:
     if value is None:
         return None
@@ -168,9 +179,7 @@ class GeminiGateway:
     def __init__(self, api_key: str) -> None:
         self.client = genai.Client(
             api_key=api_key,
-            http_options=types.HttpOptions(
-                async_client_args={"ping_interval": None},
-            ),
+            http_options=gemini_http_options(),
         )
 
     def live_config(
@@ -399,7 +408,7 @@ class GeminiFileGateway:
             raise ValueError("narration receive timeout must be positive")
         self.client = genai.Client(
             api_key=api_key,
-            http_options=types.HttpOptions(async_client_args={"ping_interval": None}),
+            http_options=gemini_http_options(),
         )
         self.narration_receive_timeout = narration_receive_timeout
         self._minute_usage: dict[str, deque[float]] = {}
