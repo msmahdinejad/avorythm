@@ -520,3 +520,17 @@ async def test_a_failed_or_silent_live_session_falls_back_to_flash_tts() -> None
     gateway.narration_receive_timeout = 0.1
     await gateway.narrate("سلام", "fa", "Kore", "gemini-3.8-live")
     assert models.used == ["gemini-3.8-flash-tts"]
+
+
+def test_gateways_pin_the_beta_api_version(monkeypatch: pytest.MonkeyPatch) -> None:
+    created: list[dict[str, object]] = []
+    monkeypatch.setattr("avorythm.gemini.genai.Client", lambda **kwargs: created.append(kwargs))
+
+    GeminiFileGateway("test-key-123456")
+    GeminiGateway("test-key-123456")
+
+    assert len(created) == 2
+    for kwargs in created:
+        options = kwargs["http_options"]
+        assert options.api_version == "v1beta"  # type: ignore[attr-defined]
+        assert options.async_client_args == {"ping_interval": None}  # type: ignore[attr-defined]
