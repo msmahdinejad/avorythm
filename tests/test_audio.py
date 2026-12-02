@@ -58,3 +58,31 @@ def test_common_virtual_audio_device_names_are_detected() -> None:
     assert is_virtual_device("CABLE Output (VB-Audio Virtual Cable)")
     assert is_virtual_device("VoiceMeeter Input")
     assert not is_virtual_device("Realtek Headphones")
+
+
+def test_audio_module_loads_without_a_usable_sound_server(monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    """PortAudio raises while importing `sounddevice` when no sound server exists."""
+
+    import builtins
+    import importlib
+    import sys
+
+    import avorythm.audio as audio
+
+    real_import = builtins.__import__
+
+    def failing_import(name, *args, **kwargs):  # type: ignore[no-untyped-def]
+        if name == "sounddevice":
+            raise OSError("PortAudio library not found")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(sys, "platform", "linux")
+    monkeypatch.setattr(builtins, "__import__", failing_import)
+    try:
+        reloaded = importlib.reload(audio)
+        assert reloaded.sounddevice is None
+        catalog = reloaded.DeviceCatalog.scan()
+        assert catalog.captures == () and catalog.outputs == ()
+    finally:
+        monkeypatch.undo()
+        importlib.reload(audio)

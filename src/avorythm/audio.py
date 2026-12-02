@@ -17,8 +17,13 @@ if sys.platform == "win32":
 
     pyaudio = _pyaudio
 else:
-    import sounddevice as _sounddevice  # type: ignore[import-untyped]
-
+    try:
+        import sounddevice as _sounddevice  # type: ignore[import-untyped]
+    except Exception:
+        # PortAudio initialises when the module is imported and fails outright on systems
+        # without a usable sound server (for example Ubuntu 26.04 CI runners). Start anyway
+        # with an empty device list instead of crashing the whole app.
+        _sounddevice = None
     sounddevice = _sounddevice
 
 VIRTUAL_DEVICE_MARKERS = ("virtual", "cable output", "vb-audio", "voicemeeter", "amm ")
