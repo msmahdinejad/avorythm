@@ -752,7 +752,7 @@ async function openSocket() {
     }, 15000);
     const current = new WebSocket(liveUrl(apiKey));
     socket = current;
-    current.onopen = () => current.send(JSON.stringify(setupMessage(config.targetLanguage)));
+    current.onopen = () => current.send(JSON.stringify(setupMessage(config.targetLanguage, config.syncCaptionEngine)));
     current.onmessage = (event) => {
       messages = messages.then(async () => {
         try {

@@ -175,61 +175,132 @@ class FakeLiveSocket {
 
 function liveFetch(extra = {}) {
   return async (url, options) => {
+    extra.requests?.push(String(url));
     if (String(url).includes('api.groq.com')) return {ok: true, async json() { return {segments: [{start: 0, end: 1, text: 'One.'}]}; }};
     if (isVoice(url)) { extra.ttsUrls?.push(String(url)); return voiceResponse(pcmOf(2400)); }
     return {ok: true, async json() { return {candidates: [{content: {parts: [{text: '[{"id":0,"text":"یک."}]'}]}}]}; }};
   };
 }
 
-test('Gemini 3.8 Live reads the script through a short session with the voice-over instruction', async () => {
-  FakeLiveSocket.instances.length = 0;
-  const dubs = [];
-  const ttsUrls = [];
-  const pipeline = new PreciseDubbingPipeline({
-    geminiKey: 'gemini', groqKey: 'groq', targetLanguage: 'fa', voiceName: 'Puck', voiceModel: 'gemini-3.8-live',
-    fetchImpl: liveFetch({ttsUrls}), WebSocketImpl: FakeLiveSocket,
-    onCaption() {}, onDub: (chunk) => dubs.push(chunk), onFrontier() {}, onSourceText: async () => {},
-    onWarning: (error) => { throw error; }
+for (const voiceModel of ['gemini-3.8-live', 'gemini-4-live']) {
+  test(`${voiceModel} reads the script through a short session with the voice-over instruction`, async () => {
+    FakeLiveSocket.instances.length = 0;
+    const dubs = [];
+    const ttsUrls = [];
+    const requests = [];
+    const pipeline = new PreciseDubbingPipeline({
+      geminiKey: 'gemini', groqKey: 'groq', targetLanguage: 'fa', voiceName: 'Puck', voiceModel,
+      fetchImpl: liveFetch({ttsUrls, requests}), WebSocketImpl: FakeLiveSocket,
+      onCaption() {}, onDub: (chunk) => dubs.push(chunk), onFrontier() {}, onSourceText: async () => {},
+      onWarning: (error) => { throw error; }
+    });
+    pipeline.push(new Uint8Array(12 * 16000 * 2));
+    await pipeline.busy;
+    assert.equal(FakeLiveSocket.instances.length, 1);
+    const [socket] = FakeLiveSocket.instances;
+    assert.match(socket.url, /BidiGenerateContent\?key=gemini$/u);
+    const setup = socket.sent[0].setup;
+    assert.equal(setup.model, `models/${voiceModel}`);
+    assert.match(setup.systemInstruction.parts[0].text, /voice-over engine/u);
+    assert.equal(setup.generationConfig.thinkingConfig, undefined);
+    assert.equal(setup.generationConfig.speechConfig.languageCode, undefined);
+    assert.equal(setup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, 'Puck');
+    assert.equal(socket.sent[1].clientContent.turns[0].parts[0].text, 'یک.');
+    assert.equal(dubs.length, 1);
+    assert.equal(new Int16Array(dubs[0].data)[0], 1200);
+    assert.deepEqual(ttsUrls, [], 'a working Live session must not spend a TTS request');
+    assert.ok(requests.every((url) => !url.includes(`models/${voiceModel}:generateContent`)), 'Live narration must use WebSockets');
+    assert.equal(socket.readyState, 3, 'the session is closed after each utterance');
   });
-  pipeline.push(new Uint8Array(12 * 16000 * 2));
-  await pipeline.busy;
-  const [socket] = FakeLiveSocket.instances;
-  assert.match(socket.url, /BidiGenerateContent\?key=gemini$/u);
-  const setup = socket.sent[0].setup;
-  assert.equal(setup.model, 'models/gemini-3.8-live');
-  assert.match(setup.systemInstruction.parts[0].text, /voice-over engine/u);
-  assert.equal(setup.generationConfig.thinkingConfig, undefined);
-  assert.equal(setup.generationConfig.speechConfig.languageCode, undefined);
-  assert.equal(setup.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, 'Puck');
-  assert.equal(socket.sent[1].clientContent.turns[0].parts[0].text, 'یک.');
-  assert.equal(dubs.length, 1);
-  assert.equal(new Int16Array(dubs[0].data)[0], 1200);
-  assert.deepEqual(ttsUrls, [], 'a working Live session must not spend a TTS request');
-  assert.equal(socket.readyState, 3, 'the session is closed after each utterance');
-});
 
-test('a Live session that cannot start falls back to Flash TTS instead of losing the dub', async () => {
-  const ttsUrls = [];
-  const dubs = [];
-  class BrokenSocket {
-    constructor() { queueMicrotask(() => this.onerror()); }
-    send() {}
-    close() {}
-  }
-  const pipeline = new PreciseDubbingPipeline({
-    geminiKey: 'gemini', groqKey: 'groq', targetLanguage: 'fa', voiceName: 'Kore', voiceModel: 'gemini-3.8-live',
-    timeouts: {retryDelayMs: 0}, fetchImpl: liveFetch({ttsUrls}), WebSocketImpl: BrokenSocket,
-    onCaption() {}, onDub: (chunk) => dubs.push(chunk), onFrontier() {}, onSourceText: async () => {},
-    onWarning: (error) => { throw error; }
+  test(`${voiceModel} retries a transient failure with the same selected Live model`, async () => {
+    FakeLiveSocket.instances.length = 0;
+    const ttsUrls = [];
+    const dubs = [];
+    const requests = [];
+    const warnings = [];
+    class RetryLiveSocket extends FakeLiveSocket {
+      constructor(url) {
+        super(url);
+        this.attempt = FakeLiveSocket.instances.length;
+      }
+      send(payload) {
+        if (this.attempt !== 1) return super.send(payload);
+        this.sent.push(JSON.parse(payload));
+        queueMicrotask(() => this.onmessage({data: JSON.stringify({error: {code: 500, message: 'Temporary failure'}})}));
+      }
+    }
+    const pipeline = new PreciseDubbingPipeline({
+      geminiKey: 'gemini', groqKey: 'groq', targetLanguage: 'fa', voiceName: 'Kore', voiceModel,
+      fetchImpl: liveFetch({ttsUrls, requests}), WebSocketImpl: RetryLiveSocket,
+      onCaption() {}, onDub: (chunk) => dubs.push(chunk), onFrontier() {}, onSourceText: async () => {},
+      onWarning: (error) => warnings.push(error.message)
+    });
+    pipeline.push(new Uint8Array(12 * 16000 * 2));
+    await pipeline.busy;
+    assert.deepEqual(FakeLiveSocket.instances.map((socket) => socket.sent[0].setup.model), [
+      `models/${voiceModel}`, `models/${voiceModel}`
+    ]);
+    assert.deepEqual(ttsUrls, [], 'a failed Live attempt must never switch to a TTS model');
+    assert.ok(requests.every((url) => !url.includes(`models/${voiceModel}:generateContent`)), 'Live retries must use WebSockets');
+    assert.deepEqual(warnings, []);
+    assert.equal(dubs.length, 1);
   });
-  pipeline.push(new Uint8Array(12 * 16000 * 2));
-  await pipeline.busy;
-  assert.equal(ttsUrls.length, 1);
-  assert.match(ttsUrls[0], /models\/gemini-3\.8-flash-tts:generateContent/u);
-  assert.equal(dubs.length, 1);
-});
 
-test('strips the WAV header and ignores unknown voice models', async () => {
+  test(`${voiceModel} reports persistent failures without changing the selected model`, async (t) => {
+    const failures = [
+      {name: 'server error', error: {code: 500, message: 'Temporary failure'}, warning: 'gemini_voice_failed', attempts: 2},
+      {name: 'authentication error', error: {code: 403, message: 'Permission denied'}, warning: 'gemini_voice_auth_failed', attempts: 1},
+      {name: 'empty audio', warning: 'gemini_voice_empty', attempts: 2},
+      {name: 'timeout', warning: 'gemini_voice_timeout', attempts: 2}
+    ];
+    for (const failure of failures) {
+      await t.test(failure.name, async () => {
+        const sockets = [];
+        const ttsUrls = [];
+        const requests = [];
+        const dubs = [];
+        const warnings = [];
+        const frontiers = [];
+        class FailingLiveSocket {
+          sent = [];
+          constructor() {
+            sockets.push(this);
+            queueMicrotask(() => this.onopen());
+          }
+          send(payload) {
+            const message = JSON.parse(payload);
+            this.sent.push(message);
+            if (failure.name === 'timeout') return;
+            const reply = failure.error
+              ? {error: failure.error}
+              : message.setup ? {setupComplete: {}} : {serverContent: {turnComplete: true}};
+            queueMicrotask(() => this.onmessage({data: JSON.stringify(reply)}));
+          }
+          close() { queueMicrotask(() => this.onclose?.()); }
+        }
+        const pipeline = new PreciseDubbingPipeline({
+          geminiKey: 'gemini', groqKey: 'groq', targetLanguage: 'fa', voiceName: 'Kore', voiceModel,
+          timeouts: {narrationRequestMs: 20}, fetchImpl: liveFetch({ttsUrls, requests}), WebSocketImpl: FailingLiveSocket,
+          onCaption() {}, onDub: (chunk) => dubs.push(chunk), onFrontier: (seconds) => frontiers.push(seconds),
+          onSourceText: async () => {}, onWarning: (error) => warnings.push(error.message)
+        });
+        pipeline.push(new Uint8Array(12 * 16000 * 2));
+        await pipeline.busy;
+        assert.deepEqual(sockets.map((socket) => socket.sent[0].setup.model),
+          Array(failure.attempts).fill(`models/${voiceModel}`));
+        assert.deepEqual(ttsUrls, [], 'an unavailable selected model must never spend a TTS request');
+        assert.ok(requests.every((url) => !url.includes(`models/${voiceModel}:generateContent`)), 'Live failures must never trigger REST narration');
+        assert.deepEqual(warnings, [failure.warning]);
+        assert.deepEqual(dubs, []);
+        assert.deepEqual(frontiers, [], 'failed narration must not be advertised as playable');
+        await assert.rejects(pipeline.flush(), new RegExp(failure.warning, 'u'));
+      });
+    }
+  });
+}
+
+test('strips the WAV header from the selected TTS model response', async () => {
   const urls = [];
   const dubs = [];
   const pipeline = new PreciseDubbingPipeline({
@@ -244,22 +315,25 @@ test('strips the WAV header and ignores unknown voice models', async () => {
   });
   pipeline.push(new Uint8Array(12 * 16000 * 2));
   await pipeline.busy;
-  assert.match(urls[0], /models\/gemini-3\.8-flash-tts:generateContent/u, 'a retired model id falls back to the default');
+  assert.match(urls[0], /models\/gemini-3\.8-flash-tts:generateContent/u);
   const samples = new Int16Array(dubs[0].data);
   assert.equal(samples[0], 777, 'the 44-byte WAV header must not leak into the audio');
   assert.equal(samples.length, 2400, 'exactly the PCM payload, nothing from the container');
 });
 
-test('retries a failed narration once, then reports auth and quota errors by code', async () => {
+test('retries only the selected TTS model, then reports auth and quota errors by code', async () => {
   const run = async (statuses) => {
     const warnings = [];
     const dubs = [];
+    const voiceUrls = [];
     let calls = 0;
     const pipeline = new PreciseDubbingPipeline({
       geminiKey: 'gemini', groqKey: 'groq', targetLanguage: 'fa', voiceName: 'Kore', timeouts: {retryDelayMs: 0},
+      voiceModel: 'gemini-3.8-flash-lite-tts',
       fetchImpl: async (url) => {
         if (String(url).includes('api.groq.com')) return {ok: true, async json() { return {segments: [{start: 0, end: 1, text: 'One.'}]}; }};
         if (isVoice(url)) {
+          voiceUrls.push(String(url));
           const status = statuses[Math.min(calls++, statuses.length - 1)];
           return status === 200 ? voiceResponse(pcmOf(2400)) : {ok: false, status};
         }
@@ -270,6 +344,8 @@ test('retries a failed narration once, then reports auth and quota errors by cod
     });
     pipeline.push(new Uint8Array(12 * 16000 * 2));
     await pipeline.busy;
+    assert.ok(voiceUrls.every((url) => /models\/gemini-3\.8-flash-lite-tts:generateContent/u.test(url)),
+      'every attempt must keep the selected TTS model');
     return {warnings, dubs: dubs.length, calls};
   };
   assert.deepEqual(await run([500, 200]), {warnings: [], dubs: 1, calls: 2});
