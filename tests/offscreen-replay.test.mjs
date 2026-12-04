@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {installCaptureWorker} from './fake-capture-worker.mjs';
 
-test('replays the recorded OPFS snapshot when the synchronized player refreshes', async () => {
+async function verifyReplay(engine) {
   let receive;
   let channel;
   let mediaRecorder;
@@ -64,21 +64,32 @@ test('replays the recorded OPFS snapshot when the synchronized player refreshes'
   };
   globalThis.WebSocket = class {
     static OPEN = 1;
+    static instances = [];
     readyState = 0;
-    constructor() { queueMicrotask(() => { this.readyState = 1; this.onopen(); }); }
+    sent = [];
+    constructor() {
+      WebSocket.instances.push(this);
+      queueMicrotask(() => { this.readyState = 1; this.onopen(); });
+    }
     send(payload) {
-      if (!JSON.parse(payload).setup) return;
+      const message = JSON.parse(payload);
+      this.sent.push(message);
+      if (!message.setup) return;
       queueMicrotask(() => this.onmessage({data: JSON.stringify({setupComplete: {}})}));
     }
     close() { this.readyState = 3; }
   };
 
-  await import(`../extension/offscreen.js?replay=${Date.now()}`);
+  await import(`../extension/offscreen.js?replay=${engine}`);
   const response = await new Promise((resolve) => receive({
     target: 'offscreen', type: 'start', streamId: 'stream', apiKey: 'test-key', groqApiKey: '',
-    config: {playbackMode: 'synchronized', syncBufferSeconds: 20, syncCaptionEngine: 'gemini', targetLanguage: 'fa', recording: false}
+    config: {playbackMode: 'synchronized', syncBufferSeconds: 20, syncCaptionEngine: engine, targetLanguage: 'fa', recording: false}
   }, {}, resolve));
   assert.deepEqual(response, {ok: true});
+  const expectedModel = engine === 'gemini' ? 'gemini-3.5-live-translate-preview' : engine;
+  const setup = WebSocket.instances[0].sent[0].setup;
+  assert.equal(setup.model, `models/${expectedModel}`);
+  assert.equal(setup.generationConfig.translationConfig.targetLanguageCode, 'fa');
   mediaRecorder.ondataavailable({data: new Blob([Uint8Array.from([1, 2, 3, 4])])});
   await new Promise((resolve) => setTimeout(resolve, 0));
 
@@ -99,4 +110,9 @@ test('replays the recorded OPFS snapshot when the synchronized player refreshes'
   assert.equal(resets.at(-1)?.position, 1.25, 'rapid seek requests must converge on the newest recorded position');
 
   await new Promise((resolve) => receive({target: 'offscreen', type: 'stop'}, {}, resolve));
-});
+}
+
+for (const engine of ['gemini', 'gemini-4-live-translate']) {
+  test(`replays the recorded OPFS snapshot with the ${engine} engine when the synchronized player refreshes`,
+    () => verifyReplay(engine));
+}

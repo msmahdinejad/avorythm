@@ -23,6 +23,7 @@ import {
   DEFAULT_VOICE_MODEL,
   GROQ_AUDIO_CONSENT_VERSION,
   LIVE_ENDPOINT,
+  LIVE_MODELS,
   liveVoiceSetupMessage,
   VOICE_MODELS,
   wavHeader
@@ -177,10 +178,16 @@ test('popup changes its privacy disclosure with the selected engine', () => {
 test('builds the documented Gemini Live Translate protocol', () => {
   const setup = setupMessage('fa').setup;
   assert.equal(setup.model, 'models/gemini-3.5-live-translate-preview');
-  assert.equal(setup.generationConfig.translationConfig.targetLanguageCode, 'fa');
-  assert.deepEqual(setup.inputAudioTranscription, {});
-  assert.deepEqual(setup.outputAudioTranscription, {});
-  assert.deepEqual(setup.generationConfig.responseModalities, ['AUDIO']);
+  for (const model of LIVE_MODELS) {
+    const selected = setupMessage('fa', model).setup;
+    assert.equal(selected.model, `models/${model}`);
+    assert.equal(selected.generationConfig.translationConfig.targetLanguageCode, 'fa');
+    assert.equal(selected.generationConfig.translationConfig.echoTargetLanguage, false);
+    assert.deepEqual(selected.inputAudioTranscription, {});
+    assert.deepEqual(selected.outputAudioTranscription, {});
+    assert.deepEqual(selected.generationConfig.responseModalities, ['AUDIO']);
+  }
+  assert.equal(setupMessage('fa', 'unknown-model').setup.model, setup.model);
   assert.equal(audioMessage(Uint8Array.from([0, 1, 255])).realtimeInput.audio.data, 'AAH/');
   assert.match(LIVE_ENDPOINT, /v1beta\.GenerativeService\.BidiGenerateContent$/);
   assert.match(liveUrl('AIza/a+b'), /\?key=AIza%2Fa%2Bb$/);
@@ -192,7 +199,7 @@ test('builds the Gemini 3.8 text-to-speech request used by the precise sync pipe
   assert.deepEqual(request.generationConfig.responseModalities, ['AUDIO']);
   assert.equal(request.generationConfig.speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName, 'Kore');
   assert.equal(request.generationConfig.speechConfig.languageCode, undefined, 'the TTS model detects the language');
-  assert.deepEqual(VOICE_MODELS, ['gemini-3.8-flash-tts', 'gemini-3.8-live', 'gemini-3.8-flash-lite-tts']);
+  assert.deepEqual(VOICE_MODELS, ['gemini-3.8-flash-tts', 'gemini-3.8-live', 'gemini-4-live', 'gemini-3.8-flash-lite-tts']);
   const live = liveVoiceSetupMessage('Kore').setup;
   assert.equal(live.model, 'models/gemini-3.8-live');
   assert.deepEqual(live.generationConfig.responseModalities, ['AUDIO']);
@@ -205,6 +212,16 @@ test('only offers supported voice models', () => {
   assert.equal(normalizeSettings({syncVoiceModel: 'gemini-3.8-flash-lite-tts'}).syncVoiceModel, 'gemini-3.8-flash-lite-tts');
   assert.equal(normalizeSettings({syncVoiceModel: 'gemini-3.8-flash-tts'}).syncVoiceModel, DEFAULT_VOICE_MODEL);
   assert.equal(normalizeSettings({}).syncVoiceModel, DEFAULT_VOICE_MODEL);
+  assert.equal(normalizeSettings({syncVoiceModel: 'gemini-4-live'}).syncVoiceModel, 'gemini-4-live');
+  assert.equal(normalizeSettings({syncVoiceModel: 'gemini-4-live-translate'}).syncVoiceModel, DEFAULT_VOICE_MODEL);
+});
+
+test('preserves the selected Gemini 4 translation engine across settings normalization', () => {
+  const settings = normalizeSettings({playbackMode: 'synchronized', syncCaptionEngine: 'gemini-4-live-translate'});
+  assert.equal(settings.syncCaptionEngine, 'gemini-4-live-translate');
+  assert.equal(normalizeSettings(JSON.parse(JSON.stringify(settings))).syncCaptionEngine, 'gemini-4-live-translate');
+  assert.equal(groqReadinessError(settings, {}), '');
+  assert.equal(normalizeSettings({syncCaptionEngine: 'unknown-model'}).syncCaptionEngine, 'gemini');
 });
 
 test('extracts PCM from a WAV container and leaves raw PCM alone', () => {

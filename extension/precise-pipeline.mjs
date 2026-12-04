@@ -5,7 +5,7 @@ import {
   latestCaption,
   liveUrl,
   liveVoiceSetupMessage,
-  LIVE_VOICE_MODEL,
+  LIVE_VOICE_MODELS,
   pcmFromAudio,
   speechRequest,
   VOICE_MODELS,
@@ -388,7 +388,7 @@ export class PreciseDubbingPipeline {
     return this.#joinAudio(chunks);
   }
 
-  // Gemini 3.8 Live: a short-lived session per utterance. The strict voice-over
+  // Live narration uses a short-lived session per utterance. The strict voice-over
   // instruction makes it read the script instead of answering it.
   #narrateLive(text) {
     return new Promise((resolve, reject) => {
@@ -416,7 +416,7 @@ export class PreciseDubbingPipeline {
         return;
       }
       socket.onopen = () => {
-        try { socket.send(JSON.stringify(liveVoiceSetupMessage(this.voiceName))); }
+        try { socket.send(JSON.stringify(liveVoiceSetupMessage(this.voiceName, this.voiceModel))); }
         catch { finish(this.#narratorError('gemini_voice_setup_closed')); }
       };
       socket.onmessage = (event) => {
@@ -449,13 +449,14 @@ export class PreciseDubbingPipeline {
   }
 
   async #narrate(text) {
+    const live = LIVE_VOICE_MODELS.includes(this.voiceModel);
     let lastError = this.#narratorError('gemini_voice_failed');
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
-        // Live is tried once; if its session fails the retry uses the Flash TTS model.
-        const live = this.voiceModel === LIVE_VOICE_MODEL && attempt === 0;
-        const model = this.voiceModel === LIVE_VOICE_MODEL ? DEFAULT_VOICE_MODEL : this.voiceModel;
-        const narration = live ? await this.#narrateLive(text) : await this.#narrateTts(text, model);
+        // Transient failures retry the selected model without switching models.
+        const narration = live
+          ? await this.#narrateLive(text)
+          : await this.#narrateTts(text, this.voiceModel);
         if (!narration.length) throw this.#narratorError('gemini_voice_empty');
         return narration;
       } catch (error) {
