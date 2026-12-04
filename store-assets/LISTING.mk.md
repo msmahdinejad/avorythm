@@ -34,7 +34,7 @@ Avorythm е бесплатен и со отворен код. Бесплатни
 
 Политика за приватност: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Што е ново во 1.1.20
+## Што е ново во 1.1.21
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Сега можете да го изберете Gemini 4 Live Translate како мотор за синхронизација и Gemini 4 Live како модел на глас за синхронизација во Поставки. Двете се изборни; стандардните поставки се непроменети.
+- Ако моделот на глас што го избравте не успее, синхронизацијата сега повторно го обидува истиот модел наместо молчеливо да се префрли на друг.

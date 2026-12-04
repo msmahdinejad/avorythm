@@ -34,7 +34,7 @@ Naudotojo vadovas (anglų kalba): https://github.com/msmahdinejad/avorythm/blob/
 
 Privatumo politika: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Kas naujo 1.1.20 versijoje
+## Kas naujo 1.1.21 versijoje
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Nustatymuose dabar galite pasirinkti „Gemini 4 Live Translate“ kaip įgarsinimo variklį ir „Gemini 4 Live“ kaip įgarsinimo balso modelį. Abu parinktys yra neprivalomos; numatytieji nustatymai nepakeisti.
+- Jei pasirinktas balso modelis neveikia, įgarsinimas dabar bandys tą patį modelį iš naujo, o ne tyliai persijungs į kitą.

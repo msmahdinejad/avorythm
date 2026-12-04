@@ -34,7 +34,7 @@ Erabiltzaile-gida (ingelesez): https://github.com/msmahdinejad/avorythm/blob/mai
 
 Pribatutasun-politika: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Zer berri: version 1.1.20
+## Zer berri: version 1.1.21
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Ezarpenetan, orain Gemini 4 Live Translate hauta dezakezu bikoizketa-motor gisa eta Gemini 4 Live bikoizketako ahots-eredu gisa. Biak aukerakoak dira; lehenetsitakoak ez dira aldatzen.
+- Hautatutako ahots-ereduak huts egiten badu, bikoizketak eredu bera erabiltzen saiatuko da berriro, beste batera isilean aldatu ordez.

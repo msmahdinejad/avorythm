@@ -34,7 +34,7 @@ Kasutusjuhend (inglise keeles): https://github.com/msmahdinejad/avorythm/blob/ma
 
 Privaatsuspoliitika: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Mis on uut versioonis 1.1.20
+## Mis on uut versioonis 1.1.21
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Seadetes saate nüüd valida dubleerimismootoriks Gemini 4 Live Translate ja dubleerimise häälemudeliks Gemini 4 Live. Mõlemad on valikulised; vaikesätteid ei muudeta.
+- Kui teie valitud häälemudel tõrgub, proovib dubleerimine nüüd sama mudelit uuesti, mitte ei lülitu vaikimisi teisele üle.

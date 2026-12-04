@@ -34,7 +34,7 @@ Dwumadie ho akwankyerɛ (English): https://github.com/msmahdinejad/avorythm/blob
 
 Kokoamsɛm ho nhyehyɛe: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Dɛn na ɛyɛ foforo wɔ version 1.1.20 mu
+## Dɛn na ɛyɛ foforo wɔ version 1.1.21 mu
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Wobetumi akyere Gemini 4 Live Translate sɛ dubbing engine ne Gemini 4 Live sɛ dubbing voice model wɔ Settings mu. Ne nyinaa yɛ pɛ; nneɛma a ɛwɔ hɔ dedaw no nsesae.
+- Sɛ voice model a wopawee no annya yiye a, dubbing no bɛsɔ saa model no hwɛ bio mmom sen sɛ ɛbɛsesa kɔ foforɔ so kotooko.

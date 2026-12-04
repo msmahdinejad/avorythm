@@ -34,7 +34,7 @@ Korisnički vodič (engleski): https://github.com/msmahdinejad/avorythm/blob/mai
 
 Pravila o privatnosti: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Što je novo u verziji 1.1.20
+## Što je novo u verziji 1.1.21
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- U Postavkama sada možete odabrati Gemini 4 Live Translate kao pokretač sinkronizacije i Gemini 4 Live kao glasovni model sinkronizacije. Obje opcije su neobvezne; zadane postavke ostaju nepromijenjene.
+- Ako odabrani glasovni model ne uspije, sinkronizacija sada ponovno pokušava s tim istim modelom umjesto tihog prebacivanja na drugi.

@@ -34,7 +34,7 @@ Felhasználói útmutató (angolul): https://github.com/msmahdinejad/avorythm/bl
 
 Adatvédelmi szabályzat: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Újdonságok az 1.1.20-ös verzióban
+## Újdonságok az 1.1.21-ös verzióban
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- A Beállításokban mostantól kiválaszthatja a Gemini 4 Live Translate szolgáltatást szinkronizálási motorként, a Gemini 4 Live szolgáltatást pedig szinkronizálási hangmodellként. Mindkettő opcionális; az alapértelmezett beállítások nem változtak.
+- Ha a kiválasztott hangmodell meghiúsul, a szinkronizálás mostantól csendes váltás helyett újra megpróbálkozik ugyanezzel a modellel.
