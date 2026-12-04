@@ -1,5 +1,5 @@
-import {wavHeader} from '../../extension/core.mjs?v=1.1.20';
-import {buildMixedRecording} from '../../extension/recording-export.mjs?v=1.1.20';
+import {wavHeader} from '../../extension/core.mjs?v=1.1.21';
+import {buildMixedRecording} from '../../extension/recording-export.mjs?v=1.1.21';
 
 const result = document.querySelector('#result');
 result.textContent = 'READY-MODULE';

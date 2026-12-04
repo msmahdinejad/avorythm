@@ -34,7 +34,7 @@ Guía de uso (en inglés): https://github.com/msmahdinejad/avorythm/blob/main/do
 
 Política de privacidade: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Novidades da versión 1.1.20
+## Novidades da versión 1.1.21
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Agora podes elixir Gemini 4 Live Translate como motor de dobraxe e Gemini 4 Live como modelo de voz de dobraxe na Configuración. Ambos son opcionais; os valores predeterminados non cambian.
+- Se o modelo de voz que elixiches falla, a dobraxe volverá intentalo con ese mesmo modelo en vez de cambiar a outro silenciosamente.

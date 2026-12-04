@@ -34,7 +34,7 @@ Hướng dẫn sử dụng (tiếng Anh): https://github.com/msmahdinejad/avoryt
 
 Chính sách quyền riêng tư: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Có gì mới trong 1.1.20
+## Có gì mới trong 1.1.21
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Giờ đây, bạn có thể chọn Gemini 4 Live Translate làm công cụ lồng tiếng và Gemini 4 Live làm mô hình giọng nói lồng tiếng trong Phần cài đặt. Cả hai đều là tùy chọn; các cài đặt mặc định không thay đổi.
+- Nếu mô hình giọng nói bạn chọn gặp lỗi, hệ thống lồng tiếng sẽ thử lại chính mô hình đó thay vì tự động chuyển sang mô hình khác mà không thông báo.

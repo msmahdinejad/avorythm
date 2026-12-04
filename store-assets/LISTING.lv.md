@@ -34,7 +34,7 @@ Lietotāja rokasgrāmata (angļu valodā): https://github.com/msmahdinejad/avory
 
 Privātuma politika: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Kas jauns versijā 1.1.20
+## Kas jauns versijā 1.1.21
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Iestatījumos tagad varat izvēlēties Gemini 4 Live Translate kā dublēšanas dzinēju un Gemini 4 Live kā dublēšanas balss modeli. Abi ir neobligāti; noklusējuma iestatījumi paliek nemainīgi.
+- Ja jūsu izvēlētais balss modelis nedarbojas, dublēšana tagad mēģinās vēlreiz to pašu modeli, nevis klusām pārslēgsies uz citu.

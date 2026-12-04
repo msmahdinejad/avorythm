@@ -34,7 +34,7 @@ Uporabniški priročnik (v angleščini): https://github.com/msmahdinejad/avoryt
 
 Pravilnik o zasebnosti: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Novosti v različici 1.1.20
+## Novosti v različici 1.1.21
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- V Nastavitvah lahko zdaj izberete Gemini 4 Live Translate kot pogon za sinhronizacijo in Gemini 4 Live kot glasovni model za sinhronizacijo. Obe možnosti sta izbirni; privzete nastavitve ostajajo nespremenjene.
+- Če izbrani glasovni model ne deluje, sinhronizacija zdaj znova poskusi z istim modelom, namesto da bi tiho preklopila na drugega.

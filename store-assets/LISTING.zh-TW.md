@@ -34,7 +34,7 @@ Avorythm 免費且開放原始碼。外部 AI 服務的免費額度與模型供�
 
 隱私權政策: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## 1.1.20 更新內容
+## 1.1.21 更新內容
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- 您現在可以在「設定」中選擇 Gemini 4 Live Translate 作為配音引擎，並選擇 Gemini 4 Live 作為配音語音模型。兩者皆為選填，預設值保持不變。
+- 如果您選擇的語音模型發生錯誤，配音功能現在會重試同一個模型，而不會無聲無息地切換至另一個模型。

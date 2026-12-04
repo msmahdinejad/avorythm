@@ -34,7 +34,7 @@ Jagorar mai amfani (Turanci): https://github.com/msmahdinejad/avorythm/blob/main
 
 Manufar sirri: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Sabbin abubuwa a 1.1.20
+## Sabbin abubuwa a 1.1.21
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Yanzu za ka iya zaɓar Gemini 4 Live Translate a matsayin injin ɗaukar murya da Gemini 4 Live a matsayin tsarin muryar ɗaukar murya a Settings. Dukansu na zaɓi ne; na asali ba su canza ba.
+- Idan tsarin muryar da ka zaɓa ya gaza, shirin ɗaukar muryar zai sake gwada wannan tsarin maimakon komawa zuwa wani a nitse.

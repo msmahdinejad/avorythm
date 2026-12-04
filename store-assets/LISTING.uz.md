@@ -34,7 +34,7 @@ Foydalanuvchi qo‘llanmasi (ingliz tilida): https://github.com/msmahdinejad/avo
 
 Maxfiylik siyosati: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## 1.1.20 versiyasidagi yangiliklar
+## 1.1.21 versiyasidagi yangiliklar
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Sozlamalarda dublyaj dvigateli sifatida Gemini 4 Live Translate va dublyaj ovoz modeli sifatida Gemini 4 Live’ni tanlashingiz mumkin. Har ikkala parametr ixtiyoriy; standart sozlamalar oʻzgarmagan.
+- Agar tanlangan ovoz modelida xatolik yuz bersa, dublyaj boshqa modelga bildirmasdan oʻtib ketish oʻrniga aynan shu modelni qayta sinab koʻradi.

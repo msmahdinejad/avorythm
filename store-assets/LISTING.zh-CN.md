@@ -39,7 +39,7 @@ Avorythm 免费且开源。受 DRM 保护的视频或 Chrome 内部页面可能�
 
 隐私政策：https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## 1.1.20 更新内容
+## 1.1.21 更新内容
 
-- 配音不再依赖 Gemini 3.1 Flash Live(Google 将于 2026 年 11 月 17 日停用)。精准模式和文件配音现在使用 Gemini 3.8,并可在设置中选择语音模型:Flash TTS(默认)、Live(声音最自然)或 Flash-Lite(最快)。
-- 当 API 密钥包含不允许的字符(例如从遮罩字段复制的圆点)时,现在会显示清晰的提示,而不是难懂的错误。
+- 您现在可以在“设置”中选择 Gemini 4 Live Translate 作为配音引擎，并选择 Gemini 4 Live 作为配音语音模型。两者均为可选项，默认设置保持不变。
+- 如果您选择的语音模型运行失败，配音功能现在会重试该模型，而不会静默切换到其他模型。

@@ -37,7 +37,7 @@ Guida: https://github.com/msmahdinejad/avorythm/blob/main/docs/HELP.it.md
 
 Informativa sulla privacy: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Novità della versione 1.1.20
+## Novità della versione 1.1.21
 
-- Il doppiaggio non dipende più da Gemini 3.1 Flash Live, che Google chiude il 17 novembre 2026. La modalità precisa e il doppiaggio dei file usano ora Gemini 3.8 e puoi scegliere il modello vocale nelle impostazioni: Flash TTS (predefinito), Live (la voce più naturale) o Flash-Lite (il più veloce).
-- Un messaggio chiaro sostituisce l'errore criptico quando una chiave API contiene caratteri non consentiti, ad esempio un punto copiato da un campo mascherato.
+- Ora puoi scegliere Gemini 4 Live Translate come motore di doppiaggio e Gemini 4 Live come modello vocale di doppiaggio nelle Impostazioni. Entrambi sono opzionali; le impostazioni predefinite rimangono invariate.
+- Se il modello vocale selezionato non funziona, il doppiaggio riproverà lo stesso modello invece di passare a un altro senza avvisare.

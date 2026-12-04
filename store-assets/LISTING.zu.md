@@ -34,7 +34,7 @@ Umhlahlandlela womsebenzisi (ngesiNgisi): https://github.com/msmahdinejad/avoryt
 
 Inqubomgomo yobumfihlo: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Yini entsha ku-1.1.20
+## Yini entsha ku-1.1.21
 
-- Dubbing no longer depends on Gemini 3.1 Flash Live, which Google shuts down on 17 November 2026. Precise mode and file dubbing now use Gemini 3.8, and you can pick the voice model in Settings: Flash TTS (default), Live (the most natural voice) or Flash-Lite (fastest).
-- A clear message replaces the cryptic error when an API key contains characters that are not allowed, such as a dot copied from a masked field.
+- Manje usungakhetha i-Gemini 4 Live Translate njengenjini ye-dubbing kanye ne-Gemini 4 Live njengemodeli yezwi ye-dubbing ku-Izilungiselelo. Zombili zingokuzithandela; okuzenzakalelayo akushintshile.
+- Uma imodeli yezwi oyikhethile ihluleka, i-dubbing manje izama kabusha leyo modeli efanayo esikhundleni sokushintshela kwenye ngaphandle kokubika.

@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.1.21] - 2026-12-04
+
+### Added
+
+- Choose **Gemini 4 Live Translate** as the dubbing engine (in addition to Gemini 3.5 Live Translate) and **Gemini 4 Live** as the dubbing voice model for precise synchronized mode, in the extension settings. Both are opt-in; the defaults are unchanged (Gemini 3.5 Live Translate and Gemini 3.8 Flash TTS). The selected engine applies to both on-page and synchronized playback, including reconnections and recorded-session replay. Contributed by @DonMonro in [#26](https://github.com/msmahdinejad/avorythm/pull/26); both models were checked against the live Gemini API before merging.
+
+### Changed
+
+- Narration now stays on the voice model you selected: a transient failure is retried on the same model, and a Live narrator (Gemini 3.8 Live or Gemini 4 Live) no longer silently falls back to Flash TTS. A persistent failure surfaces the usual warning/error and produces no replacement dub.
+- Update python-runtime dependencies (FastAPI 0.165, google-genai 3.6, httpx 0.29, uvicorn 0.55, Ruff 0.17.6 and others) and pin the Gemini `v1beta` API so google-genai 3.x keeps working ([#24](https://github.com/msmahdinejad/avorythm/pull/24), [#25](https://github.com/msmahdinejad/avorythm/pull/25)).
+
+### Fixed
+
+- Desktop app no longer fails to start on Linux systems where PortAudio cannot initialise ([#23](https://github.com/msmahdinejad/avorythm/pull/23)).
+
+### Tests
+
+- Cover Gemini 4 setup payloads, settings persistence and normalisation, on-page and synchronized replay, and same-model narration retries.
+
 ## [1.1.20] - 2026-11-04
 
 ### Fixed
@@ -529,7 +548,8 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 - Automatic audio-device detection and Windows Volume Mixer handoff.
 - Tests, static analysis, release packaging, security policy, and contributor templates.
 
-[Unreleased]: https://github.com/msmahdinejad/avorythm/compare/v1.1.20...HEAD
+[Unreleased]: https://github.com/msmahdinejad/avorythm/compare/v1.1.21...HEAD
+[1.1.21]: https://github.com/msmahdinejad/avorythm/compare/v1.1.20...v1.1.21
 [1.1.20]: https://github.com/msmahdinejad/avorythm/compare/v1.1.19...v1.1.20
 [1.1.19]: https://github.com/msmahdinejad/avorythm/compare/v1.1.18...v1.1.19
 [1.1.18]: https://github.com/msmahdinejad/avorythm/compare/v1.1.17...v1.1.18

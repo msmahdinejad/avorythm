@@ -37,7 +37,7 @@ Vollständige Anleitung auf Englisch: https://github.com/msmahdinejad/avorythm/b
 
 Datenschutzerklärung: https://github.com/msmahdinejad/avorythm/blob/main/PRIVACY.md
 
-## Neu in 1.1.20
+## Neu in 1.1.21
 
-- Die Vertonung hängt nicht mehr von Gemini 3.1 Flash Live ab, das Google am 17. November 2026 abschaltet. Präziser Modus und Dateivertonung nutzen jetzt Gemini 3.8; das Sprachmodell wählst du in den Einstellungen: Flash TTS (Standard), Live (natürlichste Stimme) oder Flash-Lite (am schnellsten).
-- Enthält ein API-Schlüssel unzulässige Zeichen, etwa einen aus einem maskierten Feld kopierten Punkt, erscheint eine klare Meldung statt eines kryptischen Fehlers.
+- Sie können jetzt in den Einstellungen Gemini 4 Live Translate als Dubbing-Engine und Gemini 4 Live als Dubbing-Sprachmodell auswählen. Beide sind optional; die Standardeinstellungen bleiben unverändert.
+- Wenn das gewählte Sprachmodell fehlschlägt, versucht die Synchronisation nun dasselbe Modell erneut, anstatt stillschweigend zu einem anderen zu wechseln.
