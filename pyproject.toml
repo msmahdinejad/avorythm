@@ -19,8 +19,8 @@ classifiers = [
   "Topic :: Multimedia :: Sound/Audio",
 ]
 dependencies = [
-  "fastapi==0.165.0",
-  "google-genai==3.6.1",
+  "fastapi==0.170.2",
+  "google-genai==3.12.0",
   "httpx==0.29.0",
   "keyring==25.7.0",
   "numpy==2.4.6",
@@ -28,19 +28,19 @@ dependencies = [
   "sounddevice==0.5.6; platform_system != 'Windows'",
   "pywebview==6.2.1; platform_system != 'Linux'",
   "pywebview[qt]==6.2.1; platform_system == 'Linux'",
-  "python-dotenv==1.2.4",
-  "uvicorn==0.55.0",
+  "python-dotenv==1.2.5",
+  "uvicorn==0.58.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-  "mypy==2.4.1",
+  "mypy==2.5.0",
   "pytest==9.2.0",
   "pytest-asyncio==1.5.0",
-  "ruff==0.17.6",
+  "ruff==0.17.8",
 ]
 build = ["pyinstaller==6.22.3"]
-browser = ["playwright==1.65.2"]
+browser = ["playwright==1.66.1"]
 artwork = ["Pillow>=10.2,<14"]
 
 [project.urls]
